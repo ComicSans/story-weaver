@@ -6,7 +6,7 @@
  */
 
 /**
- * The compile pipeline of SPEC.md 18.1: read, frontmatter, line scan, parse,
+ * The compile pipeline of docs/produkt/SPEC.md 18.1: read, frontmatter, line scan, parse,
  * resolve, check, emit.
  */
 

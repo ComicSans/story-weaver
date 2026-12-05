@@ -29,7 +29,7 @@ Story Weaver borrows from two places.
 
 **Markdown** is the syntax. Markdown is the lightweight way of writing
 formatted text that GitHub, Reddit and most note apps use: `#` starts a
-heading, `*` starts a list item, `[text](target)` is a link. Story Weaver
+heading, `*` starts a list item, `[text](../../target)` is a link. Story Weaver
 gives those three spellings a job. A heading is a section of the gamebook, a
 list item is a choice, and a link is the "turn to 137".
 
@@ -134,7 +134,7 @@ the two JSON formats hold, and how the parser and the linter work. Section 20
 says what each version added.
 
 Exporting a book, embedding it in a program and the protocol a host speaks are
-not here. They are in `HOSTS.md`, and an author needs none of it.
+not here. They are in `docs/technik/HOSTS.md`, and an author needs none of it.
 
 A code like `E040` is a compile error:
 the compiler refuses the book and says why. A code like `L005` is a lint
@@ -652,13 +652,13 @@ boxed or italic. There is no other formatting control.
 An image is Markdown's own spelling, on a line of its own:
 
 ```markdown
-![An archway of roughly hewn stone, and beyond it nothing but darkness.](gruft.png)
+![An archway of roughly hewn stone, and beyond it nothing but darkness.](../../gruft.png)
 ```
 
 It takes a `{.name}` like a paragraph does, and it is a line, never part of a
 sentence. A picture sits between paragraphs, so one written mid-sentence is
 E181. Without that error it would reach the reader quietly, printed as the
-literal characters `![alt](file)` in the middle of a sentence, which is the
+literal characters `![alt](../../file)` in the middle of a sentence, which is the
 kind of mistake nobody sees while writing and everybody sees on the page.
 
 The alt text is required, and E182 when it is missing. That one rule decides
@@ -685,7 +685,7 @@ the same picture at twice the size. The language says nothing more about it.
 The linter checks that a file exists, never that a size matches, so `@2x` and
 `@3x` are optional wherever they appear, and a book that ships only base
 files is complete. The web export copies whatever is there and uses the base
-file, and a native host picks the one that fits its screen (`HOSTS.md` 9). The spelling
+file, and a native host picks the one that fits its screen (`docs/technik/HOSTS.md` 9). The spelling
 is Apple's, borrowed for want of a neutral one, and a platform that writes it
 differently maps the suffix in its host, rather than the language growing a
 second spelling.
@@ -905,8 +905,8 @@ before the story begins, and the one piece of prose that lives in the
 frontmatter rather than in a node, because it describes the book and not the
 world. It is plain text, with no expression and no alternative, and it is
 optional. A player that has it shows it before the setup and the first page
-(`HOSTS.md` 3 and 5), and a host that lists books on a shelf reads it from
-`meta` like a cover (`HOSTS.md` 9).
+(`docs/technik/HOSTS.md` 3 and 5), and a host that lists books on a shelf reads it from
+`meta` like a cover (`docs/technik/HOSTS.md` 9).
 
 Books travel, so translation is built in. Any field a reader can see may be a
 language table instead of a scalar, in `title:`, `blurb:`, item `name:`,
@@ -964,7 +964,7 @@ runtime what the item can do:
   variable for exactly this. The last use removes the item.
 
 Whatever plays the book shows the inventory as a list and offers Use and
-Equip through the runtime's own calls (`HOSTS.md` 2), so eating provisions or
+Equip through the runtime's own calls (`docs/technik/HOSTS.md` 2), so eating provisions or
 drinking a potion needs no choice written by you.
 `slots:` counts entries, not uses, so ten provisions occupy one slot.
 
@@ -1221,7 +1221,7 @@ A boundary is the moment a node is entered and the moment a choice has been take
 
 The strictness gives your reader a stable page. Between two boundaries the fact snapshot does not change. A page that offers an option cannot lose it while it is being read, which is the same promise L020 makes about dice.
 
-**One boundary per completed transition.** A choice that runs a body and then diverts is one boundary, not two, and a chain of diverts arriving at the page the reader ends up on is still one. Concretely: `begin`, `choose` and `advance` are three of the calls a program makes to move a book along (`HOSTS.md` 2), and each of them, like leaving a fight through one of its exits, publishes exactly one snapshot. Without that rule an event with a `when:` and no counter would fire once or twice per click depending on whether the author happened to write a divert, which is a difference a reader can see.
+**One boundary per completed transition.** A choice that runs a body and then diverts is one boundary, not two, and a chain of diverts arriving at the page the reader ends up on is still one. Concretely: `begin`, `choose` and `advance` are three of the calls a program makes to move a book along (`docs/technik/HOSTS.md` 2), and each of them, like leaving a fight through one of its exits, publishes exactly one snapshot. Without that rule an event with a `when:` and no counter would fire once or twice per click depending on whether the author happened to write a divert, which is a difference a reader can see.
 
 Two moments deliberately have none. A **combat round** is not a boundary: the fight is one page, and an event firing between two swings would be a page contradicting itself mid-round. The **death page an event sent the reader to** is not one either, because the event that killed them would otherwise run again on the page it chose.
 
@@ -1596,7 +1596,7 @@ string here where section 14 declared a `silver-key` item (7.1 allows both):
 
 `story` is the title and version of the book that wrote the save. Loading rejects a save whose `story` does not match the running book, and there is a good reason for that strictness: every other field is keyed against a specific book's nodes and choice ids, so a save from another version would resume as plausible-looking garbage. This also gives you a lever as an author: bumping `version:` in the frontmatter is the way to declare old saves invalid.
 
-A refusal says why in fields, not only in a sentence: `reason` is `story` or `version`, and for `story` it names both the book the save came from and the book that turned it away. The fields are there because somebody has to act on them. A shop that ships a new edition meets this refusal on every reader who was mid-playthrough, and choosing between offering the previous edition and carrying the character across is something an app does in code, not something a reader should meet as an error message (`HOSTS.md` 7).
+A refusal says why in fields, not only in a sentence: `reason` is `story` or `version`, and for `story` it names both the book the save came from and the book that turned it away. The fields are there because somebody has to act on them. A shop that ships a new edition meets this refusal on every reader who was mid-playthrough, and choosing between offering the previous edition and carrying the character across is something an app does in code, not something a reader should meet as an error message (`docs/technik/HOSTS.md` 7).
 
 An **op** is one instruction in a compiled node: a run of text, a set of choices, a divert. Section 17.1 lists them all. `at`, on each entry of `screen`, is the position of that op inside its node, written as an index path. `[2, 0, 1]` reads as "op 2, its item 0, op 1 inside it". `at` is not a call stack. There are no return addresses and no frames of their own, which is exactly what principle 4 rules out.
 
@@ -1825,7 +1825,7 @@ Errors abort compilation. Every message carries file, line, column and the offen
 | E171 | `places.variable:` naming something that is not a declared stat |
 | E172 | `holds:` on a fact that is not supplied from outside |
 | E173 | `due` outside the `do:` of a scheduled event |
-| E180 | An image line that is not `![alt](file)` |
+| E180 | An image line that is not `![alt](../../file)` |
 | E181 | An image inside a sentence rather than on a line of its own |
 | E182 | An image without alt text |
 | E183 | An image path that is a URL, or that leaves the book's directory |
@@ -1936,7 +1936,7 @@ edges.
 
 | Section     | Change                                                                 |
 | ----------- | ---------------------------------------------------------------------- |
-| 5.9         | Images built: `![alt](file)` on a line of its own, alt text required, a path that stays inside the book's directory, both halves translated, `@2x` and `@3x` optional beside the base file. |
+| 5.9         | Images built: `![alt](../../file)` on a line of its own, alt text required, a path that stays inside the book's directory, both halves translated, `@2x` and `@3x` optional beside the base file. |
 | 17.1        | The `image` op added to the story JSON. |
 | 18.3        | E172 and E180 to E184 added to the error table. |
 | 6, 18.1     | Frontmatter expressions are checked against the same scope as the story's (E130 to E133): a potion that healed a stat nobody declared now fails the compile instead of reaching the reader. |
@@ -1950,7 +1950,7 @@ edges.
 | 15, 20.6    | A refused save says why in fields, and 20.6 says what a host does about a new edition. |
 | 7, 8, 17.1  | A `strings:` line is prose, so the alternatives of 5.6 vary what a combat round says, and an enemy may carry a `strings:` block of its own that beats the book's. Their ids are `@strings:<key>:a<n>` and `@enemy:<id>:<key>:a<n>`, and `config.strings` holds parts rather than a plain string. |
 | 16.1        | A held host value rides in the save, so a reader comes back to the world they left. |
-| 20 to 23    | Export, hosts, the runtime API and the host protocol moved to `HOSTS.md`. An author needs none of them, and two hosts are built against them, so they have a document of their own. The open points went with them. What sections 22 said about L021, L025, L028 and L029 that was a rule rather than a reason now stands in 19. |
+| 20 to 23    | Export, hosts, the runtime API and the host protocol moved to `docs/technik/HOSTS.md`. An author needs none of them, and two hosts are built against them, so they have a document of their own. The open points went with them. What sections 22 said about L021, L025, L028 and L029 that was a rule rather than a reason now stands in 19. |
 | 6, 15       | `turns_since()` removed. It never returned turns since anything: the save records which nodes have been seen, not when, so the call answered with the total turn count or `-1`. An event on `counter: 'turns()'`, or a variable the book sets itself, does what it promised. |
 | 23          | Images, L025, the catch-up mode and the new-edition question leave the open points; what stays of 23.4 is what an alt text owes a map. |
 | 5.6         | The space after a condition's colon stays when the brace sits against a word and the arm does not open with punctuation: `shakes{angry: with anger}` read "shakeswith anger" before, in four lines of the imported Intercept. |

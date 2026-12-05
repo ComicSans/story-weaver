@@ -13,8 +13,8 @@ in Markdown's spelling, with one spelling per concept; you do not need to
 know ink to write a book. The RPG layer - stats, items, dice, combat - is
 built into the language, so a fight needs no custom code.
 
-[SPEC.md](SPEC.md) is the language definition and the only authority, and
-[HOSTS.md](HOSTS.md) says how a compiled book is exported, embedded and
+[docs/produkt/SPEC.md](docs/produkt/SPEC.md) is the language definition and the only authority, and
+[docs/technik/HOSTS.md](docs/technik/HOSTS.md) says how a compiled book is exported, embedded and
 played. This repository implements both. There are no dependencies and no build step. Node
 20 or newer runs everything.
 
@@ -370,8 +370,8 @@ comparison are written as ordinary nodes with conditions, not as combat.
 
 ## What is in this repository
 
-`SPEC.md` is the language definition. It decides, and the code follows.
-`HOSTS.md` is the other half, for programs that play a book rather than
+`docs/produkt/SPEC.md` is the language definition. It decides, and the code follows.
+`docs/technik/HOSTS.md` is the other half, for programs that play a book rather than
 authors who write one.
 `test/` is the test suite, run with `node --test 'test/*.test.js'`.
 `examples/` holds the books above, and `hosts/` the three native hosts.

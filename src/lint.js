@@ -6,7 +6,7 @@
  */
 
 /**
- * Linter per SPEC.md section 19, plus the reachability report.
+ * Linter per docs/produkt/SPEC.md section 19, plus the reachability report.
  *
  * All of section 19 is implemented. Three checks are deliberately
  * conservative, and SPEC 19 says so: L003 folds literals and fixed facts,

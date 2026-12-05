@@ -1,7 +1,7 @@
 # Story Weaver
 
 Ein Spielbuchformat in Markdown mit ink-Semantik und einer RPG-Schicht im Stil
-der Spielbücher der 80er. `SPEC.md` ist die Sprachdefinition und entscheidet;
+der Spielbücher der 80er. `docs/produkt/SPEC.md` ist die Sprachdefinition und entscheidet;
 der Code folgt ihr, nicht umgekehrt. Weicht der Code ab, ist entweder die Spec
 zu ändern oder der Code, aber nie stillschweigend nur eines von beidem.
 

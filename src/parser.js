@@ -6,7 +6,7 @@
  */
 
 /**
- * Story parser per SPEC.md section 5: lexed lines become nodes whose body is
+ * Story parser per docs/produkt/SPEC.md section 5: lexed lines become nodes whose body is
  * a list of ops, the shape section 17.1 emits.
  *
  * Weave works by container: a run of choices at one depth becomes a single

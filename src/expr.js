@@ -6,7 +6,7 @@
  */
 
 /**
- * Expressions and assignments per SPEC.md 5.7.
+ * Expressions and assignments per docs/produkt/SPEC.md 5.7.
  *
  * Integers only, word forms of the logical operators, no string comparison.
  * Strings exist solely as arguments to the built-ins in section 6.

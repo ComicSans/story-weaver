@@ -6,7 +6,7 @@
  */
 
 /**
- * Story JSON emission per SPEC.md 17.1.
+ * Story JSON emission per docs/produkt/SPEC.md 17.1.
  *
  * The compiler works with a verbose tree; what ships is the same tree with
  * everything redundant taken out:

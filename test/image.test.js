@@ -6,7 +6,7 @@
  */
 
 /**
- * Images per SPEC.md 5.9: a line of their own, alt text required, a file
+ * Images per docs/produkt/SPEC.md 5.9: a line of their own, alt text required, a file
  * beside the output rather than a URL, and both halves translated.
  */
 
