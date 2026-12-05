@@ -6,7 +6,7 @@
  */
 
 /**
- * The runtime of SPEC.md section 15 and 12.1.
+ * The runtime of docs/produkt/SPEC.md section 15 and 12.1.
  *
  * Browser and Node both run this file unchanged: no imports, no globals
  * beyond the standard library. It renders text, resolves choices, runs

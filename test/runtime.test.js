@@ -6,7 +6,7 @@
  */
 
 /**
- * The runtime of SPEC.md 15 and 12.1, driven against the compiled examples.
+ * The runtime of docs/produkt/SPEC.md 15 and 12.1, driven against the compiled examples.
  */
 
 import test from 'node:test';

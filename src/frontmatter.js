@@ -6,7 +6,7 @@
  */
 
 /**
- * Frontmatter validation per SPEC.md section 7.
+ * Frontmatter validation per docs/produkt/SPEC.md section 7.
  * Expression fields are parsed here, not at runtime (SPEC 18.1 step 2).
  */
 

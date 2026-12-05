@@ -6,7 +6,7 @@
  */
 
 /**
- * Line scanner per SPEC.md 18.2.
+ * Line scanner per docs/produkt/SPEC.md 18.2.
  *
  * The grammar is line-oriented: the kind of a line follows from its first
  * non-space characters, with the three collision rules of 4.3, 4.4 and 4.6

@@ -1,6 +1,6 @@
 # Story Weaver hosts, draft 0.8
 
-A book is written in the language of `SPEC.md`. This document is the other
+A book is written in the language of `docs/produkt/SPEC.md`. This document is the other
 half: how a compiled book is exported, embedded and played, and what a
 program that plays one has to provide. An author needs none of it.
 
