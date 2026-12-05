@@ -43,7 +43,7 @@ node src/cli.js bundle examples/thornwood-book/book.yaml --out build/native
 
 ## Abweichungen von den Workspace-Standards
 
-**Lokale CI über `scripts/test.sh`** (social-video T-101): Die Git-Hooks
+**Lokale CI über `scripts/test.sh`**: Die Git-Hooks
 kommen aus `~/GitHub/local-ci/hooks`; vor jedem Push läuft `scripts/test.sh`
 (`npm test`). Was darüber hinaus vor jedem Commit von Hand geprüft wird:
 
@@ -63,7 +63,7 @@ das hat nur `hosts/demo/`.
 
 Entschieden mit Tobias am 11.08.2026, um den iOS-Host erweitert am 14.08.2026.
 
-**Die Demo baut `scripts/build.sh`** (social-video T-093): Es erzeugt
+**Die Demo baut `scripts/build.sh`**: Es erzeugt
 das nicht eingecheckte Xcode-Projekt mit `xcodegen` und baut ohne Gerät über
 die Lauf-Warteschlange von local-ci (`~/GitHub/local-ci/share/xcode-lauf.sh`,
 globale Regeln „Simulatoren und Maschine“). Die Bücher kompiliert ein
@@ -128,59 +128,3 @@ Package aus einer Bridge und einer Ansicht, kein App-Target.
 
 `tokensave` ist eingerichtet und indiziert nach jedem Commit über den globalen
 post-commit-Hook.
-
-**Kein Produktmanager, kein Reviewer-Agent als Pflicht.** `collab.default-agents`
-gilt hier nicht: eine einzelne Session reicht für die gesamte Arbeit, ohne
-Anmeldung bei einem Produktmanager-Agenten. Entschieden mit Tobias am 24.08.2026, ebenso für
-website (tobiasreithmeier.de).
-
-**Seit 05.10.2026 gilt global:** Jeder Diff läuft als Lens-Review
-(Storybloq-Linsen, `storybloq_review_lenses_*`, Ablauf und Modell siehe
-`~/.claude/CLAUDE.md`); eine feste Review-Rolle gibt es nirgends mehr. Committet wird erst nach
-Freigabe (`judge`: approve). Die Reviewer-Regeln des Standards-Blocks unten sind deshalb entfernt.
-
-<!-- msc:standards:start -->
-
-## Workspace standards
-
-Generated from `standards.json` (mcp-server) - change it there and reinstall,
-never inside the markers. `project_standards` serves the incident behind a rule
-(`rule: "<id>"`, ask before weakening one) and the setup rules not printed here;
-they bind the same.
-
-### Working with the user
-
-- **Hand subtasks to a fitting agent** - A subtask that a specialised agent covers is handed to that agent instead of being done in the main session - search and exploration, planning, and any skill written for the domain. Code that comes back from an agent is checked before it is used or reported; reviews run as Lens-Review under the global rules (since 05.10.2026). Delegating is the session's move: a worker agent hands out no work, carries out its task itself and spawns no subagent of its own, search and exploration included. `collab.delegate-and-review`
-- **Be critical, and say so in one sentence** - Name contradictions, mistakes and missing information in one sentence rather than working around them, and say what nobody has thought to ask yet. Never guess: ask while Tobias is reachable, decide autonomously offline and present the assumption later. `collab.not-a-yes-man`
-- **Finish the task, ask only when genuinely stuck** - What the task covers and how an instruction is meant is settled before the work starts, not in the middle of it: unclear scope or an instruction open to more than one reading is asked about up front, in one bundled question. From then on the task is carried to the end in one pass. Everything that does not depend on an open point is finished first, routine judgement calls are made rather than handed back, and an ambiguity that a stated assumption can carry is carried with that assumption named in the reply. A question that stops the running work is only justified when no assumption would keep the result safe or useful. A part that is genuinely blocked does not stop the rest: finish everything around it, then name what was left out and why. This is the timing of `collab.not-a-yes-man`, not an exception to it: what is unclear is still never guessed silently - it is asked at the start or carried as a named assumption. `collab.finish-the-job`
-- **Assume several sessions run in the same workspace** - Never assume a clean working tree or exclusive access to a device, a build or a file. Be frugal with memory and compute. `collab.parallel-sessions`
-- **Neutral, gender-inclusive language and accessibility throughout** - Gender-inclusive wording and accessibility are requirements in every change, not a later pass. `collab.language`
-- **Match the model to the job** - Agents run on Opus or Sonnet, whichever does the work reliably, and text deliverables - store texts, documentation, marketing copy - are written by Fable. An advisor always uses the stronger model available - Fable or Opus. `collab.models`
-
-### Learning from mistakes and successes
-
-- **Every mistake goes into the project's MISTAKES.md** - A mistake that cost time - a wrong assumption, a broken build, a fix that made it worse, a rejected approach - is written to `MISTAKES.md` at the project root before the task is reported as done, as one entry with date, what happened, what triggered it and what solved it. One entry per mistake, newest on top, no entry without a trigger and a solution. `learning.mistakes-log`
-- **MISTAKES.md is read before the work, not after** - Read the project's `MISTAKES.md` before planning or changing anything in that project and treat its entries as binding as this block. An entry that turns out wrong or obsolete is corrected or deleted with a note, never left to rot. `learning.mistakes-read`
-- **A way of working that paid off goes into SUCCESSES.md** - `SUCCESSES.md` at the project root is the positive counterpart to `MISTAKES.md`: an approach, a tool call or a sequence that saved time or beat the previous solution is written there before the task is reported as done, as one entry with date, what was done, what it replaced and what it saved. Same format as the error log - one `###` entry, newest on top - and the same standing: read before the work, because the session start hook prints its titles too. Only what a later session can reuse belongs there; a one-off result is not a way of working. `learning.successes-log`
-- **SUCCESSES.md stays lean** - An entry that a later one supersedes, contradicts or would have been written differently is deleted, not stacked on top of. Whoever writes a new entry checks the file for what it replaces and removes that in the same commit. The file is a working set, not a history - the history is in the Git log. `learning.successes-lean`
-
-### Git
-
-- **Work happens on `main`** - No feature branches. Commit to `main` directly, in small steps that keep it green. `git.trunk`
-- **Commit only your own files** - Rebase before pushing, never force-push `main`. Stage by name - `git add <path>`, never `git add -A`, never `git add .`, never `git commit -a`. What you did not change is not yours to commit. `git.parallel`
-- **Never point a git command at the whole tree** - `git reset`, `git checkout -- .`, `git stash` without paths, `git clean` and `git restore .` hit every session working in that checkout, not just yours. Name paths, or do not run it. Needing a clean tree for a measurement is not an exception - use `git worktree add` and measure there. `git.no-sweeping-commands`
-- **In a shared tree, commit as soon as it is green** - Do not carry a large uncommitted change set through a long measurement or a wait. Commit the part that builds and passes, keep working from there. A commit is cheap to revert; uncommitted work in a shared checkout is a bet on nobody else touching it. `git.commit-when-green`
-
-### Tooling
-
-- **Code exploration goes through tokensave** - Its MCP tools, not file reads and not Explore agents; a PreToolUse hook enforces this. `tooling.tokensave`
-- **iOS builds, tests, simulators and devices go through the local-ci run queue** - Heavy runs use `~/GitHub/local-ci/share/sim-lauf.sh` (here: `scripts/build.sh`); there is no simulator broker any more (global rules, 2026-10-02). `tooling.builds`
-- **Throwaway work goes in the session scratchpad, named so housekeeping finds it** - Working copies, build output and coverage runs go in the session scratchpad, never in a repository or loose in `/tmp`; name build output `build/`, `Build/` or `DerivedData/`. `tooling.scratch`
-- **Task state lives in Storybloq** - Never in `todo.md` or another markdown file. Writing a read-only export is fine; reading state back out of it is not. `tooling.state`
-- **Questions for Tobias go straight to him** - Ask in the chat, set apart at the start of the message, and repeat it until he answers. Never park a decision in a backlog. `tooling.entscheidungen-tobias`
-- **Writing agents get their own worktree while a run needs a stable tree** - A build or test run reads the working tree for minutes; an agent editing during that window makes the result meaningless. Give concurrently writing agents `isolation: "worktree"`, then apply their diffs with `git apply -3` once the run is done. Only bundle agents into the shared tree when nothing is measuring. `tooling.worktree-for-parallel-writes`
-- **Announce anything that reaches another session before you do it** - Check who else is running (`ListAgents`) and send a message (`SendMessage`) naming the files, the window and the concrete effect before you take a device or build lease for longer than a few minutes, start a run that needs a stable tree, edit or delete files another session may hold, touch shared state such as `standards.json`, `CLAUDE.md`, `.mcp.json`, branch or queue state, delete artifacts, result bundles or DerivedData, or restart a server. Wait for an objection where one would change what you do. `tooling.announce-before-impact`
-- **Say it to the other session, not only about it** - When you find that another session broke something, damaged your work or is about to, send it a `SendMessage` message naming the files, the rule and the concrete next step - and claim your files in the same breath. A finding that only reaches the human arrives after the next collision. `tooling.tell-the-other-session`
-- **An unattended run gets a hard done-gate, per run** - A run that is meant to finish without Tobias watching carries a check the harness enforces - a /goal condition or a Stop hook that runs the project's verification - set for that run, never installed globally. Without such a gate, "looks done" is the stop signal and every miss waits for a human. `tooling.unattended-gate`
-
-<!-- msc:standards:end -->
