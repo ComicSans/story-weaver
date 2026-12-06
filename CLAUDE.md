@@ -43,53 +43,54 @@ node src/cli.js bundle examples/thornwood-book/book.yaml --out build/native
 
 ## Abweichungen von den Workspace-Standards
 
-**Lokale CI über `scripts/test.sh`**: Die Git-Hooks
-kommen aus `~/GitHub/local-ci/hooks`; vor jedem Push läuft `scripts/test.sh`
-(`npm test`). Was darüber hinaus vor jedem Commit von Hand geprüft wird:
+**Bauen und Testen über die Projektskripte (T-001).** Voraussetzungen:
+Xcode mit verfügbarer iOS-Simulator-Runtime, XcodeGen, Node 20 oder neuer und
+Python 3 (für Geräteauswahl und Projekt-Hook).
 
 ```bash
-node --test 'test/*.test.js'
-node src/cli.js lint examples/thornwood-book/book.yaml --strict   # und house, nightside, leuchtturm, brueder-dunklen-rufes
-cd hosts/ios && swift test
-cd hosts/ios && xcrun swiftc -typecheck -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
-  -target arm64-apple-ios16.0-simulator Sources/StoryWeaver/*.swift
+./scripts/build.sh                       # Demo auf beiden Projektgeräten bauen
+./scripts/test.sh                        # Node, Swift/macOS, Demo-Build und iOS-Tests
+./scripts/test.sh --device ipad          # iOS-Schritte nur auf dem Projekt-iPad
+./scripts/check-simulator-broker-retired.sh  # statische Ratsche, ohne Simulator
 ```
 
-Der letzte Befehl ist kein Build, sondern eine Typprüfung: `swift test` läuft auf
-macOS und kompiliert alles hinter `#if canImport(UIKit)` nie. Genau dort saß ein
-Fehler - `AccessibilityNotification` gibt es erst ab iOS 17, das Package sagt 16.
-Ein echter Build gehört nicht in diese Liste: er braucht ein Xcode-Projekt, und
-das hat nur `hosts/demo/`.
+`build.sh` und `test.sh` rufen `xcodebuild` direkt auf. Sie verwenden ausschließlich
+`inkle-md iPhone` und `inkle-md iPad` und legen fehlende Geräte mit einer
+installierten iOS-Runtime an. Mehrdeutige Namen oder nicht verfügbare Projektgeräte
+führen zum Abbruch; fremde Geräte werden nicht verändert. Die iOS-Tests laufen
+seriell, ohne parallele Simulator-Klone. Beim normalen Ende, bei Fehlern sowie
+INT/TERM fahren die Skripte ihre ausgewählten Geräte herunter.
 
-Entschieden mit Tobias am 11.08.2026, um den iOS-Host erweitert am 14.08.2026.
+`ci-prepare.sh` kompiliert zuerst die Beispielbücher und erzeugt danach das
+Xcode-Projekt aus `hosts/demo/project.yml`. Die Demo kompiliert ihre Bücher auch
+im Pre-Build-Schritt. Simulator-Builds benötigen keine Signatur. Geräteinstallation
+und Veröffentlichung gehören nicht zu diesen Skripten.
 
-**Die Demo baut `scripts/build.sh`**: Es erzeugt
-das nicht eingecheckte Xcode-Projekt mit `xcodegen` und baut ohne Gerät über
-die Lauf-Warteschlange von local-ci (`~/GitHub/local-ci/share/xcode-lauf.sh`,
-globale Regeln „Simulatoren und Maschine“). Die Bücher kompiliert ein
-Pre-Build-Schritt aus `examples/`, sodass jeder Bau die aktuellen Fassungen
-mitnimmt. Installieren auf dem Simulator oder auf dem iPhone von Tobias läuft
-ebenfalls über die Warteschlange (`sim-lauf.sh --geraet iphone` bzw. ohne Gerät
-für `devicectl`); den Simulator-Broker gibt es nicht mehr.
-Signiert wird automatisch gegen Team `9DNN6V58J9`; scheitert das, ist es eine
-Sache des Developer-Portals und nicht der Projektdatei.
+Logs liegen in `build/ci/`, Testresultate in dessen `tests.*`-Unterverzeichnissen.
+DerivedData liegt in `build/DerivedData`; `LOCAL_CI_DERIVED_DATA` überschreibt den
+Pfad für die lokale CI. Eine Verzeichnissperre verhindert gleichzeitige Läufe mit
+demselben DerivedData. Nach SIGKILL oder Rechnerabsturz kann die Sperre
+`.inkle-simulators.lock` zurückbleiben; vor dem manuellen Entfernen sicherstellen,
+dass kein zugehöriger Lauf mehr arbeitet.
 
-Am 15.08.2026 so auf iPhone Tobias installiert.
+Der versionierte Projekt-Hook in `.claude/settings.json` sperrt direkte
+`xcodebuild`-Aufrufe und mutierendes `simctl` in Claude-Bash-Aufrufen. Andere
+Clients halten dieselbe Regel über diese Projektanweisung ein: Bau und Test nur
+über die Skripte. Lesende Simulatorabfragen und Screenshots bleiben erlaubt.
 
-**Der iOS-Host lebt in `hosts/ios/`.** Entschieden mit Tobias am 14.08.2026,
-gegen ein eigenes Repo: Protokoll und Host ändern sich im selben Commit. Damit
-gilt hier nicht mehr "kein Swift im Projekt", und zwei Annahmen ziehe ich
-daraus, bis Tobias widerspricht:
+`.localci.conf` nennt den verschachtelten, generierten Projektpfad sowie
+Vorbereitung und Ratsche. Der zentrale pre-push-Hook muss `inkle-md` noch in
+`BROKER_ABGELOEST` aufnehmen. Bis dahin hält seine Konsistenzprüfung Code-Pushes
+an. Für Projekte mit Testziel ruft der zentrale Hook `test.sh` auf; dieses führt
+auch den Demo-Build aus. Die endgültige Abnahme braucht einen autorisierten
+Code-Push, die Prüfung der Nutzungsspur und heruntergefahrene Projektgeräte.
 
-- **SwiftLint bleibt aus.** Der Workspace-Standard führt ihn als Stage 1 der
-  local-CI, und die läuft hier nicht. Ein Package ohne Xcode-Target hat kein
-  Schema, das sie aufrufen könnte.
-- **Der iOS-Simulator ist nicht Teil des Abnahmetests.** `swift test` läuft auf
-  macOS gegen dasselbe JavaScriptCore und beweist, was hier zu beweisen ist:
-  dass die Runtime in JSC dieselbe Geschichte spielt wie in Node. Die
-  Typprüfung oben schließt die Lücke, die das lässt. Ein echter Bau für
-  Simulator oder Gerät läuft über `hosts/demo/` und `scripts/build.sh`
-  (siehe oben), nicht über dieses Package.
+**Der iOS-Host lebt in `hosts/ios/`.** Die bestehende Swift-Package-Suite läuft
+auf macOS, weil sie Node über `Foundation.Process` startet. Das separate
+`StoryWeaverDemoTests`-Ziel öffnet auf iPhone/iPad alle gebündelten Regalbücher in
+JavaScriptCore und prüft das Wiederherstellen eines Spielstands. Die fünf
+selbst geschriebenen Beispiele müssen weiterhin mit `lint --strict` sauber
+bleiben (siehe oben). SwiftLint und swift-contracts sind hier nicht eingerichtet.
 
 **`examples/intercept/` ist importiert, nicht geschrieben.** Es entsteht aus
 `story-weaver import` über inkles ink-Quelle von *The Intercept* und trägt deren

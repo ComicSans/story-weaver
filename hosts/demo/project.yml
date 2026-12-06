@@ -59,3 +59,26 @@ targets:
             node src/cli.js bundle "examples/$book" --out "hosts/demo/Books/$name" --quiet
           done
         basedOnDependencyAnalysis: false
+
+  StoryWeaverDemoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: StoryWeaverDemo
+      - package: StoryWeaver
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+
+schemes:
+  StoryWeaverDemo:
+    build:
+      targets:
+        StoryWeaverDemo: all
+    test:
+      targets:
+        - StoryWeaverDemoTests
+      gatherCoverageData: false

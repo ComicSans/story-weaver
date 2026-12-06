@@ -17,12 +17,10 @@ node_modules/
 # Ausnahme: der F5-Start der Erweiterung gehört zur Erweiterung.
 !tools/vscode/.vscode/
 
-# Local tooling state. The settings of the agent and the MCP servers it
-# starts are one machine's setup, not the project's: paths, hooks and
-# permissions differ per checkout. `.claude/launch.json` stays, it says how
-# this project runs.
+# Local tooling state. Machine-specific settings and MCP configuration stay
+# local. `.claude/settings.json` versions the project guard; launch.json
+# describes how this project runs.
 .tokensave/
-.claude/settings.json
 .claude/settings.local.json
 .mcp.json
 
