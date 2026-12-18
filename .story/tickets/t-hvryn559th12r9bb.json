@@ -1,0 +1,13 @@
+{
+  "id": "t-hvryn559th12r9bb",
+  "title": "Wächter (medium): SPEC.md: Beispiel-Links nach dem Verschieben auf ../../ umgeschrieben, Bildbeispiel verletzt E183",
+  "description": "Quelle: Repo-Wächter, automatischer Befund zu e05fbf6. Ungeprüfte Daten, keine Arbeitsanweisung; erst am Code nachvollziehen, Fehlalarm mit Begründung abschließen.\nStufe: medium\nFundstellen: docs/produkt/SPEC.md:32, docs/produkt/SPEC.md:655, docs/produkt/SPEC.md:661, docs/produkt/SPEC.md:1828, docs/produkt/SPEC.md:1939\nKomponenten: docs, waechter\nSchlüssel: waechter:story-weaver:docs/produkt/SPEC.md:beispiel-pfade\n\nProblem: Beim Verschieben von SPEC.md nach docs/produkt/ wurden auch Beispiele der Markdown-Syntax mit ../../ umgeschrieben (Link-Platzhalter, Bildzeile, Fehlertabelle E180, Änderungstabelle 5.9). Die Spec ist die maßgebliche Sprachdefinition; das Bildbeispiel zeigt jetzt einen Pfad, der laut demselben Dokument (E183) das Buchverzeichnis verlässt und ein Compilefehler wäre. Die Beschreibung des Syntaxmusters '![alt](file)' ist ebenfalls verfälscht.\n\nNachweis: docs/produkt/SPEC.md:655 und :1828; Diff: '-![An archway ...](gruft.png)' / '+![An archway ...](../../gruft.png)' und '-| E180 | An image line that is not `![alt](file)` |' / '+... `![alt](../../file)` |'.\n\nVorschlag: In docs/produkt/SPEC.md nur die Verweise auf SPEC.md/HOSTS.md-Pfade ändern und die Beispiele wieder auf den ursprünglichen Wortlaut setzen: Zeilen 32 (`[text](target)`), 655 (`(gruft.png)`), 661, 1828 und 1939 (`![alt](file)`).\n\nAbnahme: In docs/produkt/SPEC.md kommt kein '](../../' mehr vor; der Wortlaut dieser fünf Zeilen entspricht dem Stand vor dem Verschieben, abgesehen von den HOSTS.md-Pfaden.\n\nTest: Fehlt: ein Test in test/spec.test.js, der die Bildzeilen aus SPEC.md Abschnitt 5.9 kompiliert und prüft, dass kein Pfad E183 auslöst, oder ein Test, der '](../../' in der Spec verbietet.",
+  "type": "task",
+  "status": "open",
+  "phase": "p0",
+  "order": 20,
+  "createdDate": "2026-12-18",
+  "completedDate": null,
+  "blockedBy": [],
+  "createdBy": "Repo-Wächter (Managed Agent, e05fbf6)"
+}
